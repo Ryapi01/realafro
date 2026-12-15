@@ -1,0 +1,41 @@
+REAL'AFRO – MISE EN LIGNE ET ESPACE ADMIN
+==========================================
+
+Comment ça marche
+- Tout le contenu du site est dans un seul fichier : data/boutique.json
+  (prix, prix barrés, photos, textes, ingrédients, stock, numéro WhatsApp, prix de livraison).
+- Les photos sont dans le dossier images/.
+- L'espace admin (Pages CMS) modifie ce fichier pour vous avec un formulaire simple.
+  Vous enregistrez → le site se met à jour tout seul en 1 à 2 minutes.
+- Le site lui-même n'a ni base de données, ni mot de passe, ni paiement : il n'y a rien à pirater dessus.
+  La seule porte d'entrée, c'est votre compte GitHub : protégez-le avec la validation en 2 étapes.
+
+ÉTAPE 1 – Créer le compte (une seule fois, 5 min)
+1. Allez sur github.com et créez un compte (ex. realafro-ci).
+2. Settings > Password and authentication > activez « Two-factor authentication ».
+
+ÉTAPE 2 – Mettre le site en ligne (une seule fois, 10 min, plus simple sur ordinateur)
+1. Sur GitHub : bouton « New repository ». Nom : realafro. Cochez « Public ». Créez.
+2. « uploading an existing file » : décompressez le fichier zip et glissez TOUT son contenu
+   (index.html, les dossiers assets, images, data). Cliquez « Commit changes ».
+3. Le fichier .pages.yml est caché sur certains téléphones/ordinateurs. S'il n'apparaît pas dans
+   le dépôt : « Add file > Create new file », nommez-le exactement .pages.yml,
+   collez son contenu (ouvrez-le avec le Bloc-notes), puis « Commit changes ».
+4. Settings > Pages > Source : « Deploy from a branch », branche « main », dossier « / (root) » > Save.
+5. Après 1 à 2 minutes, le site est en ligne sur : https://VOTRE-NOM.github.io/realafro/
+
+ÉTAPE 3 – Utiliser l'espace admin (au quotidien, depuis le téléphone)
+1. Allez sur app.pagescms.org et connectez-vous avec GitHub.
+2. Choisissez le dépôt « realafro », puis « Boutique REAL'AFRO ».
+3. Modifiez ce que vous voulez :
+   - Prix / ancien prix barré (0 = pas de prix barré)
+   - Photos : ajoutez, supprimez, changez l'ordre (la 1re = photo principale)
+   - « En stock » : décochez = le produit affiche « Rupture » et ne peut plus être commandé
+   - « Produit vedette » : grande carte en haut + proposé sur les autres pages (un seul à la fois)
+   - Ajouter un produit : bouton « Add » dans Produits. Donnez-lui un lien simple
+     (minuscules et tirets, ex. huile-pousse) et ne le changez plus ensuite.
+4. Cliquez « Save ». Le site est à jour en 1 à 2 minutes.
+
+Conseils photos : format carré ou vertical, fond propre, moins de 500 Ko (WhatsApp compresse bien).
+
+Nom de domaine (optionnel) : achetez realafro.ci ou realafro.com, puis Settings > Pages > Custom domain.

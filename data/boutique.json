@@ -1,0 +1,160 @@
+{
+  "whatsapp": "2250798078257",
+  "numero_affiche": "07 98 07 82 57",
+  "facebook": "https://www.facebook.com/share/1A74uHi2vA/",
+  "tiktok": "https://www.tiktok.com/@real.afro.officiel",
+  "livraison_abidjan": 1000,
+  "texte_interieur": "Expédition à l'intérieur du pays : frais confirmés par téléphone avant l'envoi.",
+  "titre_accueil": "Des cheveux plus forts, plus denses, plus beaux.",
+  "texte_accueil": "La routine capillaire bio REAL'AFRO, pensée pour nos cheveux crépus et frisés, avec des huiles et beurres naturels.",
+  "bandeau": [
+    "Paiement à la livraison",
+    "Livraison 1 000 F partout à Abidjan",
+    "Expédition dans toute la Côte d'Ivoire",
+    "Commande en 1 minute sur WhatsApp"
+  ],
+  "produits": [
+    {
+      "id": "coffret",
+      "nom": "Coffret Premium",
+      "sous_titre": "La routine complète en 4 produits",
+      "prix": 14500,
+      "prix_barre": 25000,
+      "badge": "Meilleure offre",
+      "vedette": true,
+      "en_stock": true,
+      "etape_routine": 0,
+      "photos": [
+        "images/coffret.webp",
+        "images/coffret-ferme.webp",
+        "images/volume.webp",
+        "images/protection.webp"
+      ],
+      "avantages": [
+        "Les 4 soins REAL'AFRO dans un coffret cadeau élégant",
+        "Shampoing, pommade, huile Volume Extra et huile Ultra Protection",
+        "Une routine complète : laver, nourrir, densifier, protéger",
+        "Idéal à offrir : anniversaire, fête, Saint-Valentin"
+      ],
+      "utilisation": "Lavez avec le shampoing, appliquez la pommade sur les longueurs, massez le cuir chevelu avec quelques gouttes d'huile Volume Extra et scellez les pointes avec l'huile Ultra Protection. Répétez 2 à 3 fois par semaine.",
+      "ingredients": [
+        "Ricin",
+        "Romarin",
+        "Chébé",
+        "Jojoba",
+        "Olive",
+        "Karité",
+        "Coco",
+        "Clou de girofle"
+      ]
+    },
+    {
+      "id": "volume-extra",
+      "nom": "Huile Volume Extra",
+      "sous_titre": "Sérum 30 ml · cheveux plus denses",
+      "prix": 7500,
+      "prix_barre": 0,
+      "badge": "",
+      "vedette": false,
+      "en_stock": true,
+      "etape_routine": 3,
+      "photos": [
+        "images/volume.webp",
+        "images/coffret-ferme.webp"
+      ],
+      "avantages": [
+        "Pour des cheveux visiblement plus denses et pleins de volume",
+        "S'applique directement sur le cuir chevelu grâce au compte-gouttes",
+        "Massage quotidien qui fortifie la racine",
+        "Flacon de 30 ml, quelques gouttes suffisent"
+      ],
+      "utilisation": "Déposez quelques gouttes sur le cuir chevelu, raie par raie, puis massez du bout des doigts pendant 2 minutes. À utiliser tous les jours ou un jour sur deux.",
+      "ingredients": [
+        "Huile de ricin",
+        "Romarin",
+        "Chébé"
+      ]
+    },
+    {
+      "id": "ultra-protection",
+      "nom": "Huile Ultra Protection",
+      "sous_titre": "Sérum 30 ml · stop à la casse",
+      "prix": 7500,
+      "prix_barre": 0,
+      "badge": "",
+      "vedette": false,
+      "en_stock": true,
+      "etape_routine": 4,
+      "photos": [
+        "images/protection.webp",
+        "images/coffret-ferme.webp"
+      ],
+      "avantages": [
+        "Protège les longueurs et les pointes contre la casse",
+        "Gaine le cheveu pour plus de brillance et de souplesse",
+        "Parfaite avant les tresses, le brushing ou les sorties au soleil",
+        "Flacon de 30 ml compte-gouttes"
+      ],
+      "utilisation": "Après la pommade, appliquez quelques gouttes sur les longueurs et surtout les pointes pour sceller l'hydratation. Idéal aussi avant une coiffure protectrice.",
+      "ingredients": [
+        "Huile d'olive",
+        "Jojoba",
+        "Clou de girofle"
+      ]
+    },
+    {
+      "id": "pommade",
+      "nom": "Pommade capillaire",
+      "sous_titre": "100 g · nourrit et protège",
+      "prix": 6000,
+      "prix_barre": 0,
+      "badge": "",
+      "vedette": false,
+      "en_stock": true,
+      "etape_routine": 2,
+      "photos": [
+        "images/pommade.webp",
+        "images/coffret.webp"
+      ],
+      "avantages": [
+        "Au beurre de karité, à l'huile de palmiste et à la coco",
+        "Nourrit en profondeur les cheveux secs et cassants",
+        "Aide à garder la longueur en limitant la casse",
+        "Pot de 100 g, texture fondante"
+      ],
+      "utilisation": "Prenez une noisette de pommade, chauffez-la entre vos mains et appliquez sur les longueurs et le cuir chevelu, mèche par mèche. 2 à 3 fois par semaine.",
+      "ingredients": [
+        "Huile de palmiste",
+        "Beurre de karité",
+        "Coco"
+      ]
+    },
+    {
+      "id": "shampoing",
+      "nom": "Shampoing nourrissant",
+      "sous_titre": "200 ml · hydrate et fortifie",
+      "prix": 4000,
+      "prix_barre": 0,
+      "badge": "",
+      "vedette": false,
+      "en_stock": true,
+      "etape_routine": 1,
+      "photos": [
+        "images/shampoing.webp",
+        "images/coffret.webp"
+      ],
+      "avantages": [
+        "Lave en douceur sans assécher les cheveux naturels",
+        "Hydrate et fortifie dès le premier lavage",
+        "Au romarin, à la coco et au clou de girofle",
+        "Flacon pompe de 200 ml"
+      ],
+      "utilisation": "Appliquez sur cheveux mouillés, massez le cuir chevelu, puis rincez. Répétez si besoin. Enchaînez avec la pommade REAL'AFRO.",
+      "ingredients": [
+        "Romarin",
+        "Coco",
+        "Clou de girofle"
+      ]
+    }
+  ]
+}
