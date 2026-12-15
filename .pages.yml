@@ -1,0 +1,89 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: boutique
+    label: Boutique REAL'AFRO
+    type: file
+    path: data/boutique.json
+    fields:
+      - name: whatsapp
+        label: "Numéro WhatsApp qui reçoit les commandes (avec 225, sans + ni espace)"
+        type: string
+        required: true
+      - name: numero_affiche
+        label: Numéro affiché aux clientes
+        type: string
+      - name: facebook
+        label: Lien de la page Facebook
+        type: string
+      - name: tiktok
+        label: Lien du compte TikTok
+        type: string
+      - name: livraison_abidjan
+        label: Prix de la livraison à Abidjan (F)
+        type: number
+      - name: texte_interieur
+        label: Texte livraison intérieur du pays
+        type: text
+      - name: titre_accueil
+        label: Grand titre de la page d'accueil
+        type: string
+      - name: texte_accueil
+        label: Texte sous le titre
+        type: text
+      - name: bandeau
+        label: Messages du bandeau doré défilant
+        type: string
+        list: true
+      - name: produits
+        label: Produits
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Nom du produit
+            type: string
+            required: true
+          - name: id
+            label: "Lien de la page (minuscules et tirets, ex. huile-pousse). Ne pas changer après publication"
+            type: string
+            required: true
+          - name: sous_titre
+            label: Petite description (ex. Sérum 30 ml)
+            type: string
+          - name: prix
+            label: Prix de vente (F)
+            type: number
+            required: true
+          - name: prix_barre
+            label: Ancien prix barré (F) — 0 pour aucun
+            type: number
+          - name: badge
+            label: Badge (ex. Promo, Nouveau) — vide pour aucun
+            type: string
+          - name: en_stock
+            label: En stock
+            type: boolean
+          - name: vedette
+            label: Produit vedette (grande carte en haut + proposé sur les autres pages)
+            type: boolean
+          - name: etape_routine
+            label: Étape dans la routine (1 à 4) — 0 pour ne pas l'afficher
+            type: number
+          - name: photos
+            label: Photos (la première est la photo principale)
+            type: image
+            list: true
+          - name: avantages
+            label: Avantages
+            type: string
+            list: true
+          - name: utilisation
+            label: Comment l'utiliser
+            type: text
+          - name: ingredients
+            label: Ingrédients clés
+            type: string
+            list: true
