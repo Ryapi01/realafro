@@ -24,6 +24,9 @@ content:
       - name: livraison_abidjan
         label: Prix de la livraison à Abidjan (F)
         type: number
+      - name: livraison_interieur
+        label: Prix de la livraison à l'intérieur du pays (F) — 0 = frais confirmés par appel
+        type: number
       - name: texte_interieur
         label: Texte livraison intérieur du pays
         type: text

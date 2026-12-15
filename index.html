@@ -317,13 +317,15 @@ const U=v=>{const s=String(v||"").replace(/^\/+/,"");return /^[\w\-./ ]+\.(webp|
 const CART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.8a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/></svg>';
 const N=v=>Math.max(0,Math.round(+v||0));
 const F=n=>N(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0 ]/g,"\u00a0")+"\u00a0F";
-let D,P=[],V,LIV=1000,WA="";
+let D,P=[],V,LIV=1000,LIVI=0,WA="";
+const fee=z=>!z?0:z==="int"?LIVI:LIV;
+const livTxt=z=>z==="int"?(LIVI?F(LIVI)+" (expédition)":"Confirmée par appel"):z?(LIV?F(LIV):"Offerte"):"Selon la zone";
 const by=id=>P.find(x=>x.id===id);
 
 fetch("data/boutique.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$("grid").innerHTML='<p style="color:var(--mut)">Impossible de charger les produits. Actualisez la page.</p>'});
 
 function init(d){
- D=d;LIV=N(d.livraison_abidjan);WA=String(d.whatsapp||"").replace(/\D/g,"");
+ D=d;LIV=N(d.livraison_abidjan);LIVI=N(d.livraison_interieur);WA=String(d.whatsapp||"").replace(/\D/g,"");
  P=(d.produits||[]).filter(x=>x&&x.nom&&/^[a-z0-9-]+$/i.test(x.id||"")).map(x=>({...x,photos:(x.photos||[]).length?x.photos:["images/logo.webp"],avantages:x.avantages||[],ingredients:x.ingredients||[],en_stock:x.en_stock!==false}));
  V=P.find(x=>x.vedette)||P[0];
  const liv=LIV?F(LIV):"offerte";
@@ -347,6 +349,7 @@ function init(d){
  $("steps").innerHTML=st.map(x=>`<a class="rv" href="#${x.id}"><img src="${U(x.photos[0])}" alt="" loading="lazy"><b>${E(x.nom)}</b><span>${E(x.sous_titre)}</span></a>`).join("");
  $("steps").closest("section").style.display=st.length?"":"none";
  $("zn").querySelector("optgroup").label="Abidjan – "+liv;
+ $("zn").querySelector("option[value=int]").textContent="Intérieur du pays – "+(LIVI?F(LIVI):"expédition");
  $("zn").querySelector("optgroup").innerHTML=COM.map(c=>`<option>${c}</option>`).join("");
  watch();show();
 }
@@ -394,8 +397,8 @@ function lines(){
 function calc(){
  if(!cur)return;
  const L=lines(),st=L.reduce((s,l)=>s+l.q*l.p,0),z=$("zn").value,ab=z&&z!=="int";
- const lv=ab?(LIV?F(LIV):"Offerte"):z==="int"?"Confirmée par appel":"Selon la zone";
- $("tt").innerHTML=L.map(l=>`<div><span>${l.q} × ${E(l.n)}</span><span>${F(l.q*l.p)}</span></div>`).join("")+`<div><span>Livraison</span><span>${lv}</span></div><div class="t"><span>Total à payer à la livraison</span><span>${F(st+(ab?LIV:0))}${z==="int"?" + exp.":""}</span></div>`;
+ const lv=livTxt(z),unk=z==="int"&&!LIVI;
+ $("tt").innerHTML=L.map(l=>`<div><span>${l.q} × ${E(l.n)}</span><span>${F(l.q*l.p)}</span></div>`).join("")+`<div><span>Livraison</span><span>${lv}</span></div><div class="t"><span>Total à payer à la livraison</span><span>${F(st+fee(z))}${unk?" + exp.":""}</span></div>`;
  $("skp").textContent=F(st);
 }
 
@@ -409,7 +412,7 @@ $("f").onsubmit=e=>{
  let first=null;for(const k in er){$("e-"+k).textContent=er[k];if(er[k]&&!first)first=k}
  if(first){$(first).focus();return}
  const L=lines(),st=L.reduce((s,l)=>s+l.q*l.p,0),ab=z!=="int";
- lastMsg=["🛍️ NOUVELLE COMMANDE REAL'AFRO","",...L.map(l=>`• ${l.q} × ${l.n} = ${F(l.q*l.p)}`),"",`Sous-total : ${F(st)}`,`Livraison : ${ab?(LIV?F(LIV):"offerte"):"expédition intérieur (à confirmer)"}`,`TOTAL : ${F(st+(ab?LIV:0))}${ab?"":" + frais d'expédition"}`,"",`👤 Nom : ${nm}`,`📞 Tél : ${tl.replace(/(\d{2})(?=\d)/g,"$1 ")}`,`📍 Zone : ${ab?"Abidjan – "+z:"Intérieur"}${vl?" – "+vl:""}`,ad?`🧭 Repère : ${ad}`:"","","Paiement à la livraison."].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
+ lastMsg=["🛍️ NOUVELLE COMMANDE REAL'AFRO","",...L.map(l=>`• ${l.q} × ${l.n} = ${F(l.q*l.p)}`),"",`Sous-total : ${F(st)}`,`Livraison : ${z==="int"?(LIVI?F(LIVI)+" (expédition intérieur)":"expédition intérieur (à confirmer)"):(LIV?F(LIV):"offerte")}`,`TOTAL : ${F(st+fee(z))}${z==="int"&&!LIVI?" + frais d'expédition":""}`,"",`👤 Nom : ${nm}`,`📞 Tél : ${tl.replace(/(\d{2})(?=\d)/g,"$1 ")}`,`📍 Zone : ${ab?"Abidjan – "+z:"Intérieur"}${vl?" – "+vl:""}`,ad?`🧭 Repère : ${ad}`:"","","Paiement à la livraison."].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
  $("msg").textContent=lastMsg;
  $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(lastMsg);
  $("wn").textContent="Si WhatsApp ne s'ouvre pas, copiez le message et envoyez-le au "+(D.numero_affiche||WA)+".";
