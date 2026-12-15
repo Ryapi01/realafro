@@ -4,7 +4,7 @@
   "facebook": "https://www.facebook.com/share/1A74uHi2vA/",
   "tiktok": "https://www.tiktok.com/@real.afro.officiel",
   "livraison_abidjan": 1000,
-  "texte_interieur": "Expédition à l'intérieur du pays : frais confirmés par téléphone avant l'envoi.",
+  "texte_interieur": "Expédition à l'intérieur du pays : 1000F",
   "titre_accueil": "Des cheveux plus forts, plus denses, plus beaux.",
   "texte_accueil": "La routine capillaire bio REAL'AFRO, pensée pour nos cheveux crépus et frisés, avec des huiles et beurres naturels.",
   "bandeau": [
@@ -15,14 +15,14 @@
   ],
   "produits": [
     {
-      "id": "coffret",
       "nom": "Coffret Premium",
+      "id": "coffret",
       "sous_titre": "La routine complète en 4 produits",
       "prix": 14500,
       "prix_barre": 25000,
-      "badge": "Meilleure offre",
-      "vedette": true,
+      "badge": "Grande promo",
       "en_stock": true,
+      "vedette": true,
       "etape_routine": 0,
       "photos": [
         "images/coffret.webp",
@@ -49,14 +49,13 @@
       ]
     },
     {
-      "id": "volume-extra",
       "nom": "Huile Volume Extra",
+      "id": "volume-extra",
       "sous_titre": "Sérum 30 ml · cheveux plus denses",
       "prix": 7500,
       "prix_barre": 0,
-      "badge": "",
-      "vedette": false,
       "en_stock": true,
+      "vedette": false,
       "etape_routine": 3,
       "photos": [
         "images/volume.webp",
@@ -76,14 +75,13 @@
       ]
     },
     {
-      "id": "ultra-protection",
       "nom": "Huile Ultra Protection",
+      "id": "ultra-protection",
       "sous_titre": "Sérum 30 ml · stop à la casse",
       "prix": 7500,
       "prix_barre": 0,
-      "badge": "",
-      "vedette": false,
       "en_stock": true,
+      "vedette": false,
       "etape_routine": 4,
       "photos": [
         "images/protection.webp",
@@ -103,14 +101,13 @@
       ]
     },
     {
-      "id": "pommade",
       "nom": "Pommade capillaire",
+      "id": "pommade",
       "sous_titre": "100 g · nourrit et protège",
       "prix": 6000,
       "prix_barre": 0,
-      "badge": "",
-      "vedette": false,
       "en_stock": true,
+      "vedette": false,
       "etape_routine": 2,
       "photos": [
         "images/pommade.webp",
@@ -130,14 +127,13 @@
       ]
     },
     {
-      "id": "shampoing",
       "nom": "Shampoing nourrissant",
+      "id": "shampoing",
       "sous_titre": "200 ml · hydrate et fortifie",
       "prix": 4000,
       "prix_barre": 0,
-      "badge": "",
-      "vedette": false,
       "en_stock": true,
+      "vedette": false,
       "etape_routine": 1,
       "photos": [
         "images/shampoing.webp",
