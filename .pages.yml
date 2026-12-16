@@ -21,6 +21,12 @@ content:
       - name: tiktok
         label: Lien du compte TikTok
         type: string
+      - name: pixel_facebook
+        label: "Identifiant du Pixel Facebook (chiffres seulement) — vide = pas de suivi"
+        type: string
+      - name: suivi_url
+        label: "Lien de suivi Google Sheets (script.google.com/.../exec) — vide = pas de suivi"
+        type: string
       - name: livraison_abidjan
         label: Prix de la livraison à Abidjan (F)
         type: number
