@@ -90,7 +90,7 @@ nav a{text-decoration:none;color:var(--mut);white-space:nowrap}nav a:hover{color
 <h1 id="h1">Des cheveux plus forts, plus denses, plus beaux.</h1>
 <p id="hx">La routine capillaire bio REAL'AFRO, pensée pour nos cheveux crépus et frisés.</p>
 <div class="cta"><a class="btn bg" href="#produits" id="hb">Je commande</a><a class="btn bl" href="#produits">Voir les produits</a></div>
-<ul class="ticks"><li>Tu paies à la réception</li><li class="lvx">Livraison à Abidjan</li><li>Expédition à l'intérieur</li></ul>
+<ul class="ticks"><li>Tu paies à la réception</li><li class="lvx">Livraison à Abidjan</li><li class="lvb">Bassam et intérieur</li></ul>
 </div>
 <div class="vid rv" style="--d:.1s"><video src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
 <a class="tag" id="htag" href="#produits"><span id="hn"></span><br><b id="hp"></b></a></div>
@@ -107,7 +107,7 @@ nav a{text-decoration:none;color:var(--mut);white-space:nowrap}nav a:hover{color
 <section class="trust"><div class="w">
 <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span><b>Paiement à la livraison</b>Zéro paiement en ligne</span></div>
 <div class="rv" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7h13v9H1zM14 10h4l4 3v3h-8z"/><circle cx="5" cy="17.5" r="1.8"/><circle cx="18" cy="17.5" r="1.8"/></svg><span><b class="lvx">Livraison à Abidjan</b>Toutes les communes</span></div>
-<div class="rv" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Toute la Côte d'Ivoire</b>Expédition à l'intérieur</span></div>
+<div class="rv" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b class="lvb">Bassam et intérieur</b>Expédition partout en Côte d'Ivoire</span></div>
 <div class="rv" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg><span><b>Ingrédients naturels</b>Huiles et beurres végétaux</span></div>
 </div></section>
 
@@ -212,7 +212,7 @@ nav a{text-decoration:none;color:var(--mut);white-space:nowrap}nav a:hover{color
 <h2 class="rv">Acheter, c'est simple</h2>
 <ol>
 <li class="rv"><div class="n">1</div><b>Choisis ton soin</b><span>Appuie sur Acheter. Aucun compte à créer.</span></li>
-<li class="rv" style="--d:.08s"><div class="n">2</div><b>Touche ta zone</b><span>Abidjan ou intérieur du pays, puis ton numéro. C'est tout.</span></li>
+<li class="rv" style="--d:.08s"><div class="n">2</div><b>Touche ta zone</b><span>Abidjan, ou Bassam et intérieur du pays, puis ton numéro. C'est tout.</span></li>
 <li class="rv" style="--d:.16s"><div class="n">3</div><b>Envoie sur WhatsApp</b><span>On t'appelle pour confirmer. Tu paies quand tu reçois.</span></li>
 </ol>
 <div class="fees rv" id="fees"></div>
@@ -405,6 +405,7 @@ function card(p,i,sm){
 function renderHome(){
  const liv=Z[0]&&Z[0].prix?F(Z[0].prix):'offerte';
  document.querySelectorAll('.lvx').forEach(el=>el.textContent='Livraison '+liv+' à Abidjan');
+ const lb=Z[1]&&Z[1].prix?F(Z[1].prix):'à confirmer';document.querySelectorAll('.lvb').forEach(el=>el.textContent='Bassam et intérieur : '+lb);
  document.querySelectorAll('.lvi').forEach(el=>el.textContent=D.texte_interieur||'');
  if(D.titre_accueil)$('#h1').textContent=D.titre_accueil;
  if(D.texte_accueil)$('#hx').textContent=D.texte_accueil;
@@ -631,7 +632,7 @@ function init(d){
  V=P.find(x=>x.vedette)||P[0];
  const la=N(D.livraison_abidjan),li=N(D.livraison_interieur);
  Z=[{zone:'À Abidjan',court:'Abidjan',detail:'Toutes les communes',prix:la,aide:'Ex. Yopougon, Angré, Koumassi…'},
-    {zone:"À l'intérieur du pays",court:'intérieur',detail:'Expédition partout en Côte d\'Ivoire',prix:li||null,aide:'Ex. Bouaké, Yamoussoukro, San-Pédro…'}];
+    {zone:"Grand-Bassam ou intérieur du pays",court:'Bassam / intérieur',detail:'Bassam livré, intérieur expédié partout en Côte d\'Ivoire',prix:li||null,aide:'Ex. Grand-Bassam, Bouaké, Yamoussoukro…'}];
  cart=cart.filter(c=>c&&byId(c.id)&&Number.isInteger(c.q)&&c.q>0).map(c=>({id:c.id,q:Math.min(20,c.q)}));
  WA=String(D.whatsapp||'').replace(/\D/g,'');
  const num=D.numero_affiche||WA,wl=waLink("Bonjour REAL'AFRO, j'ai une question.");
