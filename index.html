@@ -564,7 +564,9 @@ function openOrder(items,fromCart){
  step=1;openSh($('#ord'));
 }
 function okTel(){const tl=$('#otl'),dg=tl.value.replace(/\D/g,''),ok=dg.length>=8&&dg.length<=13;tl.classList.toggle('bad',!ok);$('#etl').textContent=ok?'':'Écris ton numéro (10 chiffres).';if(!ok)tl.focus();return ok}
-function next(n){if(n===3&&!okTel())return;go(n)}
+function gsend(o){const u=String(D.suivi_url||'');if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u))return;try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(o)}).catch(()=>{})}catch(e){}}
+let leadSent='';
+function next(n){if(n===3){if(!okTel())return;const tl=$('#otl').value.trim();if(leadSent!==tl){leadSent=tl;const z=Z[zone];gsend({type:'prospect',numero:tl,articles:lines(ord.items).map(({c,p})=>c.q+' x '+p.nom).join(' + '),zone:z?z.zone:'',total:String(sub(ord.items)+zp(z))})}}go(n)}
 $('#ord').addEventListener('input',e=>{if(e.target.id==='otl'&&e.target.value.replace(/\D/g,'').length>=8){e.target.classList.remove('bad');$('#etl').textContent=''}});
 $('#ord').addEventListener('submit',e=>e.preventDefault());
 $('#ord').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();next(step+1)}});
@@ -593,7 +595,7 @@ function track(){
  try{if(window.fbq)fbq('track','Purchase',{value:tot,currency:'XOF',content_name:arts})}catch(e){}
  const u=String(D.suivi_url||'');
  if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){
-  const b=new URLSearchParams({articles:arts,total:String(tot),zone:z?z.zone:'',lieu:$('#olx').value.trim(),numero:$('#otl').value.trim()});
+  const b=new URLSearchParams({type:'valide',articles:arts,total:String(tot),zone:z?z.zone:'',lieu:$('#olx').value.trim(),numero:$('#otl').value.trim()});
   try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true,body:b})}catch(e){}
  }
 }
