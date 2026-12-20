@@ -155,5 +155,43 @@
         "Clou de girofle"
       ]
     }
+  ],
+  "temoignages": [
+    {
+      "video": "assets/temo/t1.mp4",
+      "poster": "assets/temo/t1.jpg",
+      "titre": "« Plus de perruque »",
+      "produit": "coffret"
+    },
+    {
+      "video": "assets/temo/t2.mp4",
+      "poster": "assets/temo/t2.jpg",
+      "titre": "« Mais ça pousse »",
+      "produit": "coffret"
+    },
+    {
+      "video": "assets/temo/t3.mp4",
+      "poster": "assets/temo/t3.jpg",
+      "titre": "« La repousse a commencé »",
+      "produit": "coffret"
+    },
+    {
+      "video": "assets/temo/t4.mp4",
+      "poster": "assets/temo/t4.jpg",
+      "titre": "« C'est une pépite »",
+      "produit": "coffret"
+    },
+    {
+      "video": "assets/temo/t5.mp4",
+      "poster": "assets/temo/t5.jpg",
+      "titre": "Elle présente son coffret",
+      "produit": "coffret"
+    },
+    {
+      "video": "assets/temo/t6.mp4",
+      "poster": "assets/temo/t6.jpg",
+      "titre": "Leurs cheveux, avant et après",
+      "produit": "coffret"
+    }
   ]
 }

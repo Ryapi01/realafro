@@ -181,6 +181,24 @@ nav a{text-decoration:none;color:var(--mut);white-space:nowrap}nav a:hover{color
 </div></section>
 
 <style>
+.temo{padding:60px 0 20px}
+.temo h2{margin:0 0 6px}
+.temo .hd p{color:var(--mut);margin:0 0 18px}
+.tml{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.tm{flex:0 0 min(62vw,230px);scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1.5px solid #6b5326;background:#17110b;cursor:pointer;padding:0;color:#fff;text-align:left}
+.tm img,.tm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tm .pl{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(212,169,71,.92);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.tm .pl svg{width:24px;height:24px;margin-left:3px;fill:#1d150c}
+.tm .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:15px;line-height:1.25}
+.tm.on .pl,.tm.on .cap{display:none}
+.blk.tmp .tml{margin:0 -2px}.blk.tmp .tm{flex-basis:min(44vw,170px)}
+</style>
+<section class="temo" id="avis" hidden><div class="w">
+<div class="hd rv"><h2>Elles l'ont essayé</h2><p>Des clientes REAL'AFRO racontent leur routine. Appuie sur une vidéo pour la regarder.</p></div>
+<div class="tml" id="tml"></div>
+</div></section>
+
+<style>
 .rout{background:var(--cr);color:var(--ink);padding:66px 0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;counter-reset:s}
 .steps a{display:block;text-decoration:none;background:#fff;border-radius:20px;padding:18px;border:1px solid #eadbb9;transition:transform .3s var(--ez)}
@@ -388,6 +406,16 @@ const I={chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
  truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>'};
 
 let D={},P=[],V=null,Z=[],WA='',cart=[],ord=null,zone=-1,timer=null,step=1;
+let TM=[];
+const okAsset=u=>typeof u==='string'&&/^assets\/temo\/[\w-]+\.(mp4|jpg|webp)$/.test(u);
+function tmCard(t){return `<div class="tm" role="button" tabindex="0" data-v="${E(t.video)}" aria-label="Regarder : ${E(t.titre)}"><img src="${E(t.poster)}" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap">${E(t.titre)}</span></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.tm');if(!b||b.classList.contains('on'))return;
+ document.querySelectorAll('.tm.on video').forEach(v=>v.pause());
+ const v=document.createElement('video');v.src=b.dataset.v;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+ b.classList.add('on');b.appendChild(v);v.play().catch(()=>{});
+ v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.muted)o.pause()}));
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tm')&&!e.target.classList.contains('on')){e.preventDefault();e.target.click()}});
 try{cart=JSON.parse(localStorage.getItem('ra-panier')||'[]');if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('ra-panier',JSON.stringify(cart))}catch(e){}};
 const byId=id=>P.find(p=>p.id===id);
@@ -452,6 +480,7 @@ function renderProd(p){
    ${p.badge?`<span class="bd">${E(p.badge)}</span>`:''}
    <h1>${E(p.nom)}</h1><p class="sub">${E(p.sous_titre)}</p>
    <div class="prx"><strong>${F(p.prix)}</strong>${old?`<s>${F(p.prix_barre)}</s><span class="save">−${F(p.prix_barre-p.prix)}</span>`:''}${p.en_stock?'':'<span class="save" style="background:#555">Rupture de stock</span>'}</div>
+   ${TM.filter(t=>t.produit===p.id).length?`<div class="blk tmp"><h2>Elles l'ont essayé</h2><div class="tml">${TM.filter(t=>t.produit===p.id).map(tmCard).join('')}</div></div>`:''}
    <div class="row"><div class="qty"><button id="qm" aria-label="Moins">−</button><span id="qv">1</span><button id="qp" aria-label="Plus">+</button></div><button class="btn bg" id="buy" ${p.en_stock?'':'disabled'}>${I.bag}Acheter</button></div>
    <button class="btn bl" id="add" ${p.en_stock?'':'disabled'}>${I.bag}Ajouter au panier</button>
    <div class="mini">${Z.map(z=>`<div>Livraison ${E(z.court)}<b>${z.prix==null?'À confirmer':F(z.prix)}</b></div>`).join('')}</div>
@@ -480,6 +509,7 @@ const sbo=new IntersectionObserver(es=>es.forEach(e=>$('#sb').classList.toggle('
 function route(){
  const h=decodeURIComponent(location.hash.slice(1)),p=byId(h);
  sbo.disconnect();
+ document.querySelectorAll('.tm.on video').forEach(v=>v.pause());
  if(p){document.body.classList.add('vp');renderProd(p);try{window.fbq&&fbq('track','ViewContent',{content_name:p.nom,value:p.prix,currency:'XOF'})}catch(e){}scrollTo(0,0);document.title=p.nom+" – REAL'AFRO";sbo.observe($('#buy'))}
  else{const was=document.body.classList.contains('vp');document.body.classList.remove('vp');$('#sb').classList.remove('on');document.title="REAL'AFRO – Produits capillaires bio";
   if(h==='produits')$('#produits').scrollIntoView({behavior:was?'auto':'smooth'});else if(was||h==='accueil')scrollTo(0,0)}
@@ -645,6 +675,8 @@ function init(d){
  if(okUrl(D.tiktok,/^https:\/\/(www\.)?tiktok\.com\//)){$('#ftk').href=D.tiktok;$('#ftk').hidden=false}
  $('#yr').textContent=new Date().getFullYear();
  pixel(D.pixel_facebook);
+ TM=(Array.isArray(D.temoignages)?D.temoignages:[]).filter(t=>t&&okAsset(t.video)&&okAsset(t.poster)).map(t=>({video:t.video,poster:t.poster,titre:String(t.titre||'Témoignage'),produit:String(t.produit||'')}));
+ if(TM.length){$('#tml').innerHTML=TM.map(tmCard).join('');$('#avis').hidden=false}
  renderHome();count();route();reveal();
 }
 sndUI();reveal();
