@@ -243,7 +243,9 @@ nav a{text-decoration:none;color:var(--mut);white-space:nowrap}nav a:hover{color
 .fees{margin-top:16px;background:var(--gd);color:#1a1208;border-radius:22px;padding:6px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 .fees div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0}
 .fees span{display:flex;flex-direction:column;line-height:1.25}.fees b{font-size:17px}.fees small{opacity:.8;font-size:14px}
-.fees strong{font-size:24px;font-weight:800;white-space:nowrap}
+.fees strong{font-size:24px;font-weight:800;white-space:nowrap;margin-left:auto}
+.fees div{flex-wrap:wrap;row-gap:4px}.fees span{flex:1 1 150px}
+@media(max-width:600px){.fees{padding:6px 18px}.fees strong{font-size:21px}}
 @media(max-width:820px){.how ol,.fees{grid-template-columns:minmax(0,1fr)}.fees div+div{border-top:1px solid rgba(26,18,8,.25)}}
 </style>
 <section class="how"><div class="w">
@@ -457,7 +459,7 @@ const hasOld=p=>N(p.prix_barre)>N(p.prix);
 /* ---------- accueil ---------- */
 function card(p,i,sm){
  const big=p===V&&!sm,old=hasOld(p);
- return `<a class="card rv${big?' big':''}" style="--d:${(i%4)*.06}s" href="#${p.id}">${p.badge?`<span class="badge">${E(p.badge)}</span>`:''}<div class="im"><img src="${U(p.photos[0])}" alt="${E(p.nom)}" loading="lazy" decoding="async">${!big&&p.photos[1]?`<img class="b2" src="${U(p.photos[1])}" alt="" loading="lazy">`:''}</div><div class="tx"><h3>${E(p.nom)}</h3><small>${E(p.sous_titre)}</small>${big&&p.avantages[1]?`<p style="color:#e2d5bd;margin:0">${E(p.avantages[1])}.${old?' Économise '+F(p.prix_barre-p.prix)+'.':''}</p>`:''}<div class="pr"><b>${F(p.prix)}</b>${old?`<span class="old">${F(p.prix_barre)}</span>`:''}<span class="go${p.en_stock?'':' out'}">${p.en_stock?I.bag+'Acheter':'Rupture'}</span></div></div></a>`;
+ return `<a class="card rv${big?' big':''}" style="--d:${(i%4)*.06}s" href="#${p.id}">${p.badge?`<span class="badge">${E(p.badge)}</span>`:''}<div class="im"><img src="${U(p.photos[0])}" alt="${E(p.nom)}" loading="lazy" decoding="async">${!big&&p.photos[1]?`<img class="b2" src="${U(p.photos[1])}" alt="" loading="lazy">`:''}</div><div class="tx"><h3>${E(p.nom)}</h3><small>${E(p.sous_titre)}</small>${big&&p.avantages[1]?`<p style="color:#5a4a35;margin:0">${E(p.avantages[1])}.${old?' Économise '+F(p.prix_barre-p.prix)+'.':''}</p>`:''}<div class="pr"><b>${F(p.prix)}</b>${old?`<span class="old">${F(p.prix_barre)}</span>`:''}<span class="go${p.en_stock?'':' out'}">${p.en_stock?I.bag+'Acheter':'Rupture'}</span></div></div></a>`;
 }
 function renderHome(){
  const liv=Z[0]&&Z[0].prix?F(Z[0].prix):'offerte';
