@@ -407,10 +407,18 @@ const I={chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 let D={},P=[],V=null,Z=[],WA='',cart=[],ord=null,zone=-1,timer=null,step=1;
 let TM=[];
+let apIO=null;
+function apObs(){
+ const vs=document.querySelectorAll('video.ap:not([data-o])');if(!vs.length)return;
+ if(!('IntersectionObserver' in window)){vs.forEach(v=>{v.src=v.dataset.ap;v.play().catch(()=>{})});return}
+ apIO=apIO||new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.ap;v.play().catch(()=>{})}else if(v.src)v.pause()}),{rootMargin:'120px'});
+ vs.forEach(v=>{v.dataset.o=1;apIO.observe(v)});
+}
 const okAsset=u=>typeof u==='string'&&/^assets\/temo\/[\w-]+\.(mp4|jpg|webp)$/.test(u);
-function tmCard(t){return `<div class="tm" role="button" tabindex="0" data-v="${E(t.video)}" aria-label="Regarder : ${E(t.titre)}"><img src="${E(t.poster)}" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap">${E(t.titre)}</span></div>`}
+function tmCard(t){return `<div class="tm" role="button" tabindex="0" data-v="${E(t.video)}" aria-label="Regarder : ${E(t.titre)}">${t.apercu?`<video class="ap" muted loop playsinline preload="none" poster="${E(t.poster)}" data-ap="${E(t.apercu)}" aria-hidden="true"></video>`:`<img src="${E(t.poster)}" alt="" loading="lazy">`}<span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap">${E(t.titre)}</span></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.tm');if(!b||b.classList.contains('on'))return;
  document.querySelectorAll('.tm.on video').forEach(v=>v.pause());
+ const ap=b.querySelector('video.ap');if(ap){ap.pause();ap.remove()}
  const v=document.createElement('video');v.src=b.dataset.v;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
  b.classList.add('on');b.appendChild(v);v.play().catch(()=>{});
  v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.muted)o.pause()}));
@@ -493,6 +501,7 @@ function renderProd(p){
  </div>
  ${others.length?`<section class="more"><h2>Complète ta routine</h2><div class="grid">${others.map((x,i)=>card(x,i,1)).join('')}</div></section>`:''}
  </div>`;
+ apObs();
  $('#sbn').textContent=p.nom;$('#sbp').textContent=F(p.prix);
  $('#sbb').innerHTML=p.en_stock?I.bag+'Acheter':'Rupture';$('#sbb').disabled=!p.en_stock;
  const g=$('#gtr'),th=$('#ths');
@@ -675,8 +684,8 @@ function init(d){
  if(okUrl(D.tiktok,/^https:\/\/(www\.)?tiktok\.com\//)){$('#ftk').href=D.tiktok;$('#ftk').hidden=false}
  $('#yr').textContent=new Date().getFullYear();
  pixel(D.pixel_facebook);
- TM=(Array.isArray(D.temoignages)?D.temoignages:[]).filter(t=>t&&okAsset(t.video)&&okAsset(t.poster)).map(t=>({video:t.video,poster:t.poster,titre:String(t.titre||'Témoignage'),produit:String(t.produit||'')}));
- if(TM.length){$('#tml').innerHTML=TM.map(tmCard).join('');$('#avis').hidden=false}
+ TM=(Array.isArray(D.temoignages)?D.temoignages:[]).filter(t=>t&&okAsset(t.video)&&okAsset(t.poster)).map(t=>({video:t.video,poster:t.poster,apercu:okAsset(t.apercu)?t.apercu:'',titre:String(t.titre||'Témoignage'),produit:String(t.produit||'')}));
+ if(TM.length){$('#tml').innerHTML=TM.map(tmCard).join('');$('#avis').hidden=false;apObs()}
  renderHome();count();route();reveal();
 }
 sndUI();reveal();

@@ -161,37 +161,43 @@
       "video": "assets/temo/t1.mp4",
       "poster": "assets/temo/t1.jpg",
       "titre": "« Plus de perruque »",
-      "produit": "coffret"
+      "produit": "coffret",
+      "apercu": "assets/temo/t1-p.mp4"
     },
     {
       "video": "assets/temo/t2.mp4",
       "poster": "assets/temo/t2.jpg",
       "titre": "« Mais ça pousse »",
-      "produit": "coffret"
+      "produit": "coffret",
+      "apercu": "assets/temo/t2-p.mp4"
     },
     {
       "video": "assets/temo/t3.mp4",
       "poster": "assets/temo/t3.jpg",
       "titre": "« La repousse a commencé »",
-      "produit": "coffret"
+      "produit": "coffret",
+      "apercu": "assets/temo/t3-p.mp4"
     },
     {
       "video": "assets/temo/t4.mp4",
       "poster": "assets/temo/t4.jpg",
       "titre": "« C'est une pépite »",
-      "produit": "coffret"
+      "produit": "coffret",
+      "apercu": "assets/temo/t4-p.mp4"
     },
     {
       "video": "assets/temo/t5.mp4",
       "poster": "assets/temo/t5.jpg",
       "titre": "Elle présente son coffret",
-      "produit": "coffret"
+      "produit": "coffret",
+      "apercu": "assets/temo/t5-p.mp4"
     },
     {
       "video": "assets/temo/t6.mp4",
       "poster": "assets/temo/t6.jpg",
       "titre": "Leurs cheveux, avant et après",
-      "produit": "coffret"
+      "produit": "coffret",
+      "apercu": "assets/temo/t6-p.mp4"
     }
   ]
 }
