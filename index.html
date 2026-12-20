@@ -210,7 +210,8 @@ nav a{text-decoration:none;color:var(--mut);white-space:nowrap}nav a:hover{color
 .tm .pl{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(212,169,71,.92);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .tm .pl svg{width:24px;height:24px;margin-left:3px;fill:#1d150c}
 .tm .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:15px;line-height:1.25}
-.tm.on .pl,.tm.on .cap{display:none}
+.tm.on .pl,.tm.on .cap,.tm.on .wab{display:none}
+.tm .wab{position:absolute;top:10px;left:10px;background:var(--wa);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:12px}
 .blk.tmp .tml{margin:0 -2px}.blk.tmp .tm{flex-basis:min(44vw,170px)}
 </style>
 <section class="temo" id="avis" hidden><div class="w">
@@ -435,7 +436,7 @@ function apObs(){
  vs.forEach(v=>{v.dataset.o=1;apIO.observe(v)});
 }
 const okAsset=u=>typeof u==='string'&&/^assets\/temo\/[\w-]+\.(mp4|jpg|webp)$/.test(u);
-function tmCard(t){return `<div class="tm" role="button" tabindex="0" data-v="${E(t.video)}" aria-label="Regarder : ${E(t.titre)}">${t.apercu?`<video class="ap" muted loop playsinline preload="none" poster="${E(t.poster)}" data-ap="${E(t.apercu)}" aria-hidden="true"></video>`:`<img src="${E(t.poster)}" alt="" loading="lazy">`}<span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap">${E(t.titre)}</span></div>`}
+function tmCard(t){return `<div class="tm" role="button" tabindex="0" data-v="${E(t.video)}" aria-label="Regarder : ${E(t.titre)}">${t.apercu?`<video class="ap" muted loop playsinline preload="none" poster="${E(t.poster)}" data-ap="${E(t.apercu)}" aria-hidden="true"></video>`:`<img src="${E(t.poster)}" alt="" loading="lazy">`}<span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>${t.wa?'<span class="wab">WhatsApp</span>':''}<span class="cap">${E(t.titre)}</span></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.tm');if(!b||b.classList.contains('on'))return;
  document.querySelectorAll('.tm.on video').forEach(v=>v.pause());
  const ap=b.querySelector('video.ap');if(ap){ap.pause();ap.remove()}
@@ -704,10 +705,10 @@ function init(d){
  if(okUrl(D.tiktok,/^https:\/\/(www\.)?tiktok\.com\//)){$('#ftk').href=D.tiktok;$('#ftk').hidden=false}
  $('#yr').textContent=new Date().getFullYear();
  pixel(D.pixel_facebook);
- TM=(Array.isArray(D.temoignages)?D.temoignages:[]).filter(t=>t&&okAsset(t.video)&&okAsset(t.poster)).map(t=>({video:t.video,poster:t.poster,rond:okAsset(t.rond)?t.rond:'',apercu:okAsset(t.apercu)?t.apercu:'',titre:String(t.titre||'Témoignage'),produit:String(t.produit||'')}));
+ TM=(Array.isArray(D.temoignages)?D.temoignages:[]).filter(t=>t&&okAsset(t.video)&&okAsset(t.poster)).map(t=>({video:t.video,poster:t.poster,rond:okAsset(t.rond)?t.rond:'',wa:t.type==='whatsapp',apercu:okAsset(t.apercu)?t.apercu:'',titre:String(t.titre||'Témoignage'),produit:String(t.produit||'')}));
  if(TM.length){$('#tml').innerHTML=TM.map(tmCard).join('');$('#avis').hidden=false;apObs();
   const R=TM.map((t,i)=>[t,i]).filter(([t])=>t.rond);
-  if(R.length){$('#sto').innerHTML=`<a href="#avis" class="stl"><span class="lb">Avis<br>clientes ▸</span><span>En vidéo</span></a>`+R.map(([t,i])=>`<a href="#avis" data-i="${i}" aria-label="${E(t.titre)}"><span class="rg"><i><video src="${E(t.rond)}" muted loop playsinline autoplay preload="auto" poster="${E(t.poster)}"></video></i></span><span>Cliente ${i+1}</span></a>`).join('');$('#sto').hidden=false;
+  if(R.length){$('#sto').innerHTML=`<a href="#avis" class="stl"><span class="lb">Avis<br>clientes ▸</span><span>En vidéo</span></a>`+R.map(([t,i])=>`<a href="#avis" data-i="${i}" aria-label="${E(t.titre)}"><span class="rg"><i><video src="${E(t.rond)}" muted loop playsinline autoplay preload="auto" poster="${E(t.poster)}"></video></i></span><span>${t.wa?'WhatsApp':'Cliente'}</span></a>`).join('');$('#sto').hidden=false;
    $('#sto').querySelectorAll('video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
    $('#sto').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('#avis').scrollIntoView({behavior:'smooth'});const k=a.dataset.i;if(k!=null){const c=document.querySelectorAll('#tml .tm')[+k];if(c){c.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});setTimeout(()=>c.click(),450)}}};}
  }

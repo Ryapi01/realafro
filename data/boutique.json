@@ -163,7 +163,17 @@
       "titre": "« Plus de perruque »",
       "produit": "coffret",
       "apercu": "assets/temo/t1-p.mp4",
-      "rond": "assets/temo/t1-s.mp4"
+      "rond": "assets/temo/t1-s.mp4",
+      "type": "video"
+    },
+    {
+      "video": "assets/temo/w1.mp4",
+      "poster": "assets/temo/w1.jpg",
+      "apercu": "assets/temo/w1-p.mp4",
+      "rond": "assets/temo/w1-s.mp4",
+      "titre": "Message vocal d'une cliente sur WhatsApp",
+      "produit": "coffret",
+      "type": "whatsapp"
     },
     {
       "video": "assets/temo/t2.mp4",
@@ -171,7 +181,8 @@
       "titre": "« Mais ça pousse »",
       "produit": "coffret",
       "apercu": "assets/temo/t2-p.mp4",
-      "rond": "assets/temo/t2-s.mp4"
+      "rond": "assets/temo/t2-s.mp4",
+      "type": "video"
     },
     {
       "video": "assets/temo/t3.mp4",
@@ -179,7 +190,17 @@
       "titre": "« La repousse a commencé »",
       "produit": "coffret",
       "apercu": "assets/temo/t3-p.mp4",
-      "rond": "assets/temo/t3-s.mp4"
+      "rond": "assets/temo/t3-s.mp4",
+      "type": "video"
+    },
+    {
+      "video": "assets/temo/w2.mp4",
+      "poster": "assets/temo/w2.jpg",
+      "apercu": "assets/temo/w2-p.mp4",
+      "rond": "assets/temo/w2-s.mp4",
+      "titre": "Message vocal d'une cliente sur WhatsApp",
+      "produit": "coffret",
+      "type": "whatsapp"
     },
     {
       "video": "assets/temo/t4.mp4",
@@ -187,7 +208,8 @@
       "titre": "« C'est une pépite »",
       "produit": "coffret",
       "apercu": "assets/temo/t4-p.mp4",
-      "rond": "assets/temo/t4-s.mp4"
+      "rond": "assets/temo/t4-s.mp4",
+      "type": "video"
     },
     {
       "video": "assets/temo/t5.mp4",
@@ -195,7 +217,17 @@
       "titre": "Elle présente son coffret",
       "produit": "coffret",
       "apercu": "assets/temo/t5-p.mp4",
-      "rond": "assets/temo/t5-s.mp4"
+      "rond": "assets/temo/t5-s.mp4",
+      "type": "video"
+    },
+    {
+      "video": "assets/temo/w3.mp4",
+      "poster": "assets/temo/w3.jpg",
+      "apercu": "assets/temo/w3-p.mp4",
+      "rond": "assets/temo/w3-s.mp4",
+      "titre": "Message vocal d'une cliente sur WhatsApp",
+      "produit": "coffret",
+      "type": "whatsapp"
     },
     {
       "video": "assets/temo/t6.mp4",
@@ -203,7 +235,17 @@
       "titre": "Leurs cheveux, avant et après",
       "produit": "coffret",
       "apercu": "assets/temo/t6-p.mp4",
-      "rond": "assets/temo/t6-s.mp4"
+      "rond": "assets/temo/t6-s.mp4",
+      "type": "video"
+    },
+    {
+      "video": "assets/temo/w4.mp4",
+      "poster": "assets/temo/w4.jpg",
+      "apercu": "assets/temo/w4-p.mp4",
+      "rond": "assets/temo/w4-s.mp4",
+      "titre": "Message vocal d'une cliente sur WhatsApp",
+      "produit": "coffret",
+      "type": "whatsapp"
     }
   ]
 }
