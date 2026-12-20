@@ -93,15 +93,14 @@ nav a{text-decoration:none;color:var(--mut);white-space:nowrap}nav a:hover{color
 @keyframes rg{to{filter:hue-rotate(25deg)}}
 .sto .lb{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#1c150d;border:1.5px dashed #6b5326;color:var(--gd2);font-size:11px;line-height:1.15;padding:4px}
 @media(max-width:820px){
- .hero .w{grid-template-columns:minmax(0,1fr) 40%;grid-template-areas:"s s" "h v" "x v" "c c" "t t";gap:12px 14px;padding-block:18px 34px}
+ .hero .w{grid-template-columns:minmax(0,1fr) 34%;grid-template-areas:"s s" "h v" "c c" "t t";gap:14px 16px;padding-block:16px 30px}
  .hero .w>.rv:not(.vid){display:contents}
  .sto{grid-area:s;margin-bottom:4px}
- .hero h1{grid-area:h;font-size:clamp(27px,7.6vw,40px);margin:0;align-self:end}
- .hero p{grid-area:x;font-size:14.5px;margin:0;align-self:start}
- .vid{grid-area:v;width:100%;border-radius:18px;align-self:center}
- .vid .tag{left:6px;right:6px;bottom:6px;padding:7px 8px;font-size:11px;border-radius:10px}.vid .tag b{font-size:13px}
+ .hero h1{grid-area:h;font-size:clamp(26px,7vw,34px);line-height:1.08;margin:0;align-self:center}
+ .hero p{display:none}
+ .vid{grid-area:v;width:100%;border-radius:16px;align-self:center;box-shadow:0 14px 40px rgba(212,169,71,.2)}
+ .vid .tag{left:5px;right:5px;bottom:5px;padding:5px 6px;border-radius:9px;text-align:center}.vid .tag #hn,.vid .tag br{display:none}.vid .tag b{font-size:12px;white-space:nowrap}.vid .tag .hpo{display:none}
  .hero .cta{grid-area:c;margin:6px 0 0;flex-direction:column}.hero .cta .btn{width:100%}
- .vid .tag b{white-space:normal}
  .ticks{grid-area:t}
 }
 </style>
@@ -470,7 +469,7 @@ function renderHome(){
  const bd=(D.bandeau||[]).filter(Boolean);if(bd.length){const h=bd.map(t=>`<span>✦ ${E(t)}</span>`).join('');$('#bar').innerHTML=h+h}
  $('#nav').innerHTML=P.map(x=>`<a href="#${x.id}">${E(x.nom)}</a>`).join('');
  $('#fp').innerHTML=P.map(x=>`<a href="#${x.id}">${E(x.nom)}</a>`).join('');
- if(V){$('#hb').href=$('#htag').href='#'+V.id;$('#hb').textContent='Je veux le '+V.nom;$('#hn').textContent=V.nom;$('#hp').textContent=F(V.prix)+(hasOld(V)?' au lieu de '+F(V.prix_barre):'')}
+ if(V){$('#hb').href=$('#htag').href='#'+V.id;$('#hb').textContent='Je veux le '+V.nom;$('#hn').textContent=V.nom;$('#hp').innerHTML=E(F(V.prix))+(hasOld(V)?'<span class="hpo"> au lieu de '+E(F(V.prix_barre))+'</span>':'')}
  $('#grid').innerHTML=P.map((p,i)=>card(p,i)).join('');
  const st=P.filter(x=>N(x.etape_routine)>0).sort((a,b)=>N(a.etape_routine)-N(b.etape_routine));
  $('#steps').innerHTML=st.map((x,i)=>`<a class="rv" style="--d:${i*.06}s" href="#${x.id}"><img src="${U(x.photos[0])}" alt="" loading="lazy"><b>${E(x.nom)}</b><span>${E(x.sous_titre)}</span></a>`).join('');
