@@ -533,7 +533,7 @@ function renderProd(p){
  $('#qm').onclick=()=>{cq=Math.max(1,cq-1);$('#qv').textContent=cq;$('#sbp').textContent=F(p.prix*cq)};
  $('#qp').onclick=()=>{cq=Math.min(20,cq+1);$('#qv').textContent=cq;$('#sbp').textContent=F(p.prix*cq)};
  $('#buy').onclick=$('#sbb').onclick=()=>{if(p.en_stock)openOrder([{id:p.id,q:cq}],false)};
- $('#add').onclick=()=>{const f=cart.find(c=>c.id===p.id);if(f)f.q=Math.min(20,f.q+cq);else cart.push({id:p.id,q:cq});save();count(true);toast('Ajouté au panier ✓')};
+ $('#add').onclick=()=>{const f=cart.find(c=>c.id===p.id);if(f)f.q=Math.min(20,f.q+cq);else cart.push({id:p.id,q:cq});save();count(true);toast('Ajouté au panier ✓');try{window.fbq&&fbq('track','AddToCart',{content_ids:[p.id],content_type:'product',contents:[{id:p.id,quantity:cq}],value:p.prix*cq,currency:'XOF'})}catch(e){}};
  reveal();
 }
 const sbo=new IntersectionObserver(es=>es.forEach(e=>$('#sb').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)));
@@ -541,7 +541,7 @@ function route(){
  const h=decodeURIComponent(location.hash.slice(1)),p=byId(h);
  sbo.disconnect();
  document.querySelectorAll('.tm.on video').forEach(v=>v.pause());
- if(p){document.body.classList.add('vp');renderProd(p);try{window.fbq&&fbq('track','ViewContent',{content_name:p.nom,value:p.prix,currency:'XOF'})}catch(e){}scrollTo(0,0);document.title=p.nom+" – REAL'AFRO";sbo.observe($('#buy'))}
+ if(p){document.body.classList.add('vp');renderProd(p);try{window.fbq&&fbq('track','ViewContent',{content_ids:[p.id],content_type:'product',content_name:p.nom,value:p.prix,currency:'XOF'})}catch(e){}scrollTo(0,0);document.title=p.nom+" – REAL'AFRO";sbo.observe($('#buy'))}
  else{const was=document.body.classList.contains('vp');document.body.classList.remove('vp');$('#sb').classList.remove('on');document.title="REAL'AFRO – Produits capillaires bio";
   if(h==='produits')$('#produits').scrollIntoView({behavior:was?'auto':'smooth'});else if(was||h==='accueil')scrollTo(0,0)}
 }
@@ -593,8 +593,9 @@ function recap(){
  `<div class="tot"><div><span>Livraison ${E(z.court)}</span><span>${z.prix==null?'À confirmer':F(z.prix)}</span></div><div class="tx"><span>Numéro</span><span>${E($('#otl').value.trim())}</span></div><div class="tx"><span>Lieu</span><span>${E(lx||'par vocal')}</span></div><div class="g"><span>Total à payer</span><span>${F(s+zp(z))}</span></div></div>`;
  $('#osend').href=waLink(msg());
 }
+const pxc=items=>{const L=lines(items);return{content_ids:L.map(({p})=>p.id),contents:L.map(({c,p})=>({id:p.id,quantity:c.q})),content_type:'product',num_items:L.reduce((a,{c})=>a+c.q,0),value:sub(items),currency:'XOF'}};
 function openOrder(items,fromCart){
- ord={items,fromCart};zone=-1;try{window.fbq&&fbq('track','InitiateCheckout')}catch(e){}
+ ord={items,fromCart};zone=-1;try{window.fbq&&fbq('track','InitiateCheckout',pxc(items))}catch(e){}
  const s=sub(items);
  $('#ord').innerHTML=`<div class="grip"></div>
  <div class="shh"><button type="button" class="x" id="obk" aria-label="Retour" style="visibility:hidden">‹</button><span class="stn" id="stn">Étape 1 sur 4</span><button class="x" data-x aria-label="Fermer">×</button></div>
@@ -653,7 +654,7 @@ $('#cartBtn').onclick=()=>{renderCart();openSh($('#cart'))};
 function track(){
  const z=Z[zone],s=sub(ord.items),tot=s+zp(z);
  const arts=lines(ord.items).map(({c,p})=>c.q+' x '+p.nom).join(' + ');
- try{if(window.fbq)fbq('track','Purchase',{value:tot,currency:'XOF',content_name:arts})}catch(e){}
+ try{if(window.fbq)fbq('track','Purchase',Object.assign(pxc(ord.items),{value:tot,content_name:arts}))}catch(e){}
  const u=String(D.suivi_url||'');
  if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){
   const b=new URLSearchParams({type:'valide',articles:arts,total:String(tot),zone:z?z.zone:'',lieu:$('#olx').value.trim(),numero:$('#otl').value.trim()});
