@@ -27,14 +27,18 @@ content:
       - name: suivi_url
         label: "Lien de suivi Google Sheets (script.google.com/.../exec) — vide = pas de suivi"
         type: string
-      - name: livraison_abidjan
-        label: Prix de la livraison à Abidjan (F)
-        type: number
-      - name: livraison_interieur
-        label: Prix de la livraison à l'intérieur du pays (F) — 0 = frais confirmés par appel
-        type: number
+      - name: livraison
+        label: Zones et frais de livraison
+        type: object
+        list: true
+        fields:
+          - { name: zone, label: Zone, type: string }
+          - { name: detail, label: Détail, type: string }
+          - { name: prix, label: "Prix (F) — 0 = frais confirmés par appel", type: number }
+          - { name: aide, label: Exemple affiché dans la case lieu, type: string }
+          - { name: expedition, label: "Expédition par car, paiement avant envoi (affiche l'alerte arnaque)", type: boolean }
       - name: texte_interieur
-        label: Texte livraison intérieur du pays
+        label: Texte des frais hors Abidjan (questions fréquentes)
         type: text
       - name: titre_accueil
         label: Grand titre de la page d'accueil

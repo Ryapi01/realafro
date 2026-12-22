@@ -5,15 +5,43 @@
   "pixel_facebook": "2286343018644942",
   "suivi_url": "https://script.google.com/macros/s/AKfycbyYyIy8m-6e-LVU9ZcCEqWLjZwcyHRIviFscFHhzRr1FVYkXgI7F3wjLj1GIY6qVMcuzA/exec",
   "tiktok": "https://www.tiktok.com/@real.afro.officiel",
-  "livraison_abidjan": 1000,
-  "livraison_interieur": 1500,
-  "texte_interieur": "Grand-Bassam et expédition à l'intérieur du pays : 1 500 F.",
+  "livraison": [
+    {
+      "zone": "À Abidjan",
+      "detail": "Toutes les communes, sauf Port-Bouët",
+      "prix": 1000,
+      "aide": "Ex. Yopougon, Angré, Koumassi…",
+      "expedition": false
+    },
+    {
+      "zone": "Bingerville, Anyama, Port-Bouët",
+      "detail": "Livraison à domicile",
+      "prix": 1500,
+      "aide": "Ex. Bingerville, cité Feh Kessé",
+      "expedition": false
+    },
+    {
+      "zone": "Grand-Bassam",
+      "detail": "Livraison à domicile",
+      "prix": 2000,
+      "aide": "Ex. Bassam, quartier France",
+      "expedition": false
+    },
+    {
+      "zone": "Intérieur du pays",
+      "detail": "Expédition par car, paiement avant envoi",
+      "prix": 2000,
+      "aide": "Ex. Bouaké, gare UTB",
+      "expedition": true
+    }
+  ],
+  "texte_interieur": "Bingerville, Anyama et Port-Bouët : 1 500 F. Grand-Bassam et expédition par car à l'intérieur du pays : 2 000 F.",
   "titre_accueil": "Des cheveux plus forts, plus denses, plus beaux.",
   "texte_accueil": "La routine capillaire bio REAL'AFRO, pensée pour nos cheveux crépus et frisés, avec des huiles et beurres naturels.",
   "bandeau": [
-    "Paiement à la livraison",
-    "Livraison 1 000 F partout à Abidjan",
-    "Expédition 1500F dans toute la Côte d'Ivoire",
+    "Paiement à la livraison à Abidjan",
+    "Livraison 1 000 F à Abidjan",
+    "Expédition 2 000 F à l'intérieur du pays",
     "Commande en 1 minute sur WhatsApp"
   ],
   "produits": [
